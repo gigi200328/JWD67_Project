@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Admin - Sent Notifications History</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    .card-shadow {
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+    }
+    .sidebar-active {
+        background-color: #2563eb;
+        color: white !important;
+        box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.4);
+    }
+</style>
+</head>
+<body class="bg-gray-50 flex font-sans min-h-screen">
+
+    <aside class="w-64 bg-slate-900 min-h-screen text-gray-400 flex flex-col sticky top-0 h-screen shadow-2xl">
+        <div class="p-6 text-white font-bold text-xl flex items-center border-b border-slate-800">
+            <i class="fa fa-user-md mr-3 text-blue-500 text-2xl"></i> 
+            <span class="tracking-tight">Doctor Booking</span>
+        </div>
+
+<nav class="flex-1 mt-4 px-4 overflow-hidden">
+    <ul class="space-y-1.5"><li>
+                    <a th:href="@{/admin}"
+                       class="group flex items-center px-4 py-3.5 text-gray-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all duration-200">
+                        <i class="fa fa-chart-line mr-3 w-5 text-lg group-hover:text-blue-400"></i> 
+                        <span class="font-medium text-sm">Dashboard</span>
+                    </a>
+                </li>
+
+        <li>
+            <a th:href="@{/admin/appointments}" 
+               class="group flex items-center px-4 py-2.5 text-gray-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all duration-200"> 
+                <i class="fa fa-calendar-check mr-3 w-5 text-lg group-hover:text-blue-400"></i> 
+                <span class="font-medium text-sm">Appointments</span>
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/doctors/doctor_list}"
+               class="group flex items-center px-4 py-2.5 text-gray-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all duration-200">
+                <i class="fa fa-user-md mr-3 w-5 text-lg group-hover:text-green-400"></i>
+                <span class="font-medium text-sm">Doctors</span>
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/hospitals}"
+               class="group flex items-center px-4 py-2.5 text-gray-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all duration-200">
+                <i class="fa fa-hospital mr-3 w-5 text-lg group-hover:text-red-400"></i>
+                <span class="font-medium text-sm">Hospitals</span>
+            </a>
+        </li>
+        
+        <li>
+            <a th:href="@{/admin/patients}"
+               class="group flex items-center px-4 py-2.5 text-gray-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all duration-200">
+                <i class="fa fa-users mr-3 w-5 text-lg group-hover:text-cyan-400"></i> 
+                <span class="font-medium text-sm">Patients</span>
+            </a>
+        </li>
+       <li>
+                    <a th:href="@{/admin/sent-notifications}" class="flex items-center px-4 py-3 sidebar-active rounded-xl transition-all">
+                        <i class="fa fa-paper-plane mr-3 w-5 text-lg"></i> 
+                        <span class="font-bold text-sm tracking-wide">Sent History</span>
+                    </a>
+                </li>
+        <li>
+            <a th:href="@{/review/admin/all}"
+               class="group flex items-center px-4 py-2.5 text-gray-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all duration-200">
+                <i class="fa fa-comments mr-3 w-5 text-lg group-hover:text-yellow-400"></i>
+                <span class="font-medium text-sm">Reviews</span>
+            </a>
+        </li>
+
+        <li>
+            <a th:href="@{/admin/schedule_list}" 
+               class="group flex items-center px-4 py-2.5 text-gray-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all duration-200">
+                <i class="fa fa-calendar-alt mr-3 w-5 text-lg group-hover:text-purple-400"></i>
+                <span class="font-medium text-sm">Schedules</span>
+            </a>
+        </li>
+
+        <li class="pt-4 border-t border-slate-800/50 mt-4">
+            <a th:href="@{/logout}"
+               class="flex items-center px-4 py-2.5 text-red-400/80 hover:bg-red-500/10 hover:text-red-400 rounded-xl transition-all duration-200">
+                <i class="fa fa-sign-out-alt mr-3 w-5 text-lg"></i> 
+                <span class="font-bold text-sm">Logout</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+    </aside>
+
+    <div class="flex-1 flex flex-col">
+        <header class="h-16 bg-white border-b border-gray-100 flex items-center justify-between px-10 sticky top-0 z-10">
+            <h2 class="text-lg font-bold text-gray-800">Communication History</h2>
+            <div class="flex items-center space-x-4">
+                <div class="text-right">
+                    <p class="text-sm font-bold text-gray-800 leading-none">Admin Panel</p>
+                </div>
+                <div class="w-10 h-10 bg-gradient-to-tr from-blue-600 to-blue-400 rounded-full flex items-center justify-center text-white font-bold shadow-md">A</div>
+            </div>
+        </header>
+
+        <main class="p-8">
+            <div class="mb-8 flex justify-between items-end">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-800">Sent Notifications</h1>
+                    <p class="text-gray-400 text-sm">View and track all messages sent to patients.</p>
+                </div>
+                <div class="px-4 py-2 bg-blue-50 text-blue-600 rounded-xl font-bold text-xs border border-blue-100">
+                    Total Sent: <span th:text="${#lists.size(sentNotiList)}">0</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl card-shadow overflow-hidden border border-gray-100">
+                <div class="p-6 border-b border-gray-50 bg-white">
+                    <h3 class="font-bold text-gray-700 flex items-center text-sm">
+                        <i class="fa fa-history mr-2 text-blue-500"></i> Notification Logs
+                    </h3>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-gray-50/50 text-gray-400 text-[11px] uppercase font-bold tracking-widest">
+                            <tr>
+                                <th class="px-8 py-4">Recipient</th>
+                                <th class="px-8 py-4">Message Preview</th>
+                                <th class="px-8 py-4 text-center">Sent At</th>
+                                <th class="px-8 py-4 text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm divide-y divide-gray-50">
+                            <tr th:each="noti : ${sentNotiList}" class="hover:bg-blue-50/30 transition-colors group">
+                                <td class="px-8 py-5">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center mr-3 font-bold text-[10px] border border-slate-200 uppercase"
+                                             th:text="${#strings.substring(noti.name,0,1)}">P</div>
+                                        <span class="font-bold text-gray-700" th:text="${noti.name}">Patient Name</span>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-5">
+                                    <p class="text-gray-500 truncate max-w-xs italic" th:text="${noti.message}">Message content...</p>
+                                </td>
+                                <td class="px-8 py-5 text-center text-gray-400 font-medium text-xs" 
+                                    th:text="${#temporals.format(noti.createAt, 'dd MMM yyyy • hh:mm a')}">
+                                    03 Apr 2026
+                                </td>
+                                <td class="px-8 py-5 text-center">
+                                    <span th:if="${noti.isRead == 1}" 
+                                          class="bg-emerald-50 text-emerald-600 px-3 py-1 rounded-full text-[10px] font-bold uppercase border border-emerald-100">
+                                        <i class="fa fa-check-double mr-1"></i> Read
+                                    </span>
+                                    <span th:if="${noti.isRead == 0}" 
+                                          class="bg-slate-50 text-slate-400 px-3 py-1 rounded-full text-[10px] font-bold uppercase border border-slate-100">
+                                        <i class="fa fa-clock mr-1"></i> Sent
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(sentNotiList)}">
+                                <td colspan="4" class="py-20 text-center">
+                                    <div class="flex flex-col items-center">
+                                        <i class="fa fa-paper-plane text-gray-100 text-6xl mb-4"></i>
+                                        <p class="text-gray-400 font-bold">No notifications found in history.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

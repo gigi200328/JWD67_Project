@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Find Your Doctor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0f9f4; }
+        .search-section { background: #198754; padding: 60px 0; color: white; border-radius: 0 0 50px 50px; }
+        .doctor-card { border: none; border-radius: 15px; transition: 0.3s; height: 100%; }
+        .doctor-card:hover { transform: translateY(-10px); shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .doc-img { width: 100%; height: 200px; object-fit: cover; border-radius: 15px 15px 0 0; }
+    </style>
+</head>
+<body>
+
+<div class="search-section shadow-sm">
+    <div class="container text-center">
+        <h1 class="fw-bold mb-4">Find Your Specialist</h1>
+        <form th:action="@{/doctors/home}" method="get" class="row g-2 justify-content-center">
+            <div class="col-md-4">
+                <input type="text" name="name" class="form-control form-control-lg" 
+                       placeholder="Type doctor name..." th:value="${param.name}">
+            </div>
+            <div class="col-md-3">
+                <select name="specialistId" class="form-select form-select-lg">
+                    <option value="">All Specialists</option>
+                    <option th:each="s : ${specialists}" 
+                            th:value="${s.specialistId}" 
+                            th:text="${s.specialistName}"
+                            th:selected="${#strings.equals(param.specialistId, s.specialistId)}"></option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-warning btn-lg w-100 fw-bold">Search</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-12 text-center" th:if="${#lists.isEmpty(doctors)}">
+            <h4 class="text-muted">No doctors found matching your criteria.</h4>
+        </div>
+
+        <div class="col-md-4 col-lg-3" th:each="d : ${doctors}">
+            <div class="card doctor-card shadow-sm">
+                <img th:src="@{/portal/image/{id}(id=${d.doctorId})}" class="doc-img" alt="Doctor">
+                <div class="card-body">
+                    <h5 class="fw-bold text-success" th:text="'Dr. ' + ${d.doctorName}"></h5>
+                    <div class="mb-2">
+                        <span th:each="s : ${d.specialists}" class="badge bg-light text-success border border-success me-1" 
+                              th:text="${s.specialistName}"></span>
+                    </div>
+                    <p class="small text-muted mb-3">
+                        <i class="bi bi-briefcase"></i> Experience: [[${d.experienceYears}]] Years
+                    </p>
+                    <div class="d-grid">
+                        <a th:href="@{/doctors/edit/{id}(id=${d.doctorId})}" class="btn btn-outline-success btn-sm">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

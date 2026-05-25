@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">   
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Entry - Hospital Management</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            /* သင်ပြထားတဲ့ပုံထဲက Dark Navy အရောင် */
+            --dark-navy: #1a1a3c; 
+            --primary-blue: #2563eb;
+            --bg-color: #f1f5f9;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .glass-card {
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            max-width: 550px;
+            width: 100%;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Header ကို Dark Navy Blue ပြောင်းလိုက်ပါတယ် */
+        .card-header-custom {
+            background-color: var(--dark-navy);
+            padding: 3.5rem 2rem;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .back-btn-wrapper {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .image-upload-section {
+            margin-top: -65px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .image-preview-wrapper {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto;
+            position: relative;
+            padding: 8px;
+            background: white;
+            border-radius: 35px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .hospital-img-box {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 28px;
+            cursor: pointer;
+        }
+
+        .camera-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 38px;
+            height: 38px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid white;
+        }
+
+        .form-label-custom {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .input-group-custom {
+            background: #f8fafc;
+            border-radius: 16px;
+            border: 1.5px solid #e2e8f0;
+            padding: 2px;
+            transition: all 0.2s;
+        }
+
+        .input-group-custom:focus-within {
+            background: #fff;
+            border-color: var(--primary-blue);
+        }
+
+        .input-group-text {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            padding-left: 15px;
+        }
+
+        .form-control, .form-select {
+            background: transparent;
+            border: none;
+            padding: 12px 10px;
+            font-weight: 500;
+            color: var(--text-main);
+            box-shadow: none !important;
+        }
+
+        .btn-submit {
+            background: var(--primary-blue);
+            border: none;
+            border-radius: 16px;
+            padding: 16px;
+            font-weight: 700;
+            color: white;
+            transition: opacity 0.2s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+            color: white;
+        }
+
+        .discard-text {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .discard-text:hover {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+
+<div class="glass-card">
+    <div class="card-header-custom">
+        <div class="back-btn-wrapper">
+            <a th:href="@{/admin/hospitals}" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+        <div class="mb-2">
+            <i class="fas fa-hospital-user fa-2x"></i>
+        </div>
+        <h3 class="mb-1 fw-bold">Hospital Registration</h3>
+        <p class="mb-0 opacity-50 small">Fill in the details below to create a profile</p>
+    </div>
+
+    <form th:action="@{/admin/hospitals/save}" th:object="${hospital}" method="post" enctype="multipart/form-data" class="p-4 p-md-5 pt-0">
+        
+        <input type="hidden" th:field="*{hospitalId}">
+
+        <div class="image-upload-section text-center mb-5">
+            <input type="file" name="file" id="hospitalImage" accept="image/*" style="display: none;" onchange="previewImage(this)">
+            <div class="image-preview-wrapper" onclick="document.getElementById('hospitalImage').click();">
+                <img id="imgPreview" 
+                     th:src="${hospital.imageName != null ? '/uploads/' + hospital.imageName : 'https://cdn-icons-png.flaticon.com/512/3063/3063205.png'}" 
+                     class="hospital-img-box">
+                <div class="camera-badge">
+                    <i class="fas fa-camera"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label-custom">Hospital Name</label>
+            <div class="input-group input-group-custom">
+                <span class="input-group-text"><i class="fas fa-hospital"></i></span>
+                <input type="text" th:field="*{hospitalName}" class="form-control" placeholder="Enter name..." required>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label-custom">Official Website</label>
+            <div class="input-group input-group-custom">
+                <span class="input-group-text"><i class="fas fa-link"></i></span>
+                <input type="url" th:field="*{website}" class="form-control" placeholder="https://www.hospital.com">
+            </div>
+        </div>
+        
+        <div class="mb-4">
+            <label class="form-label-custom">Location</label>
+            <div class="input-group input-group-custom">
+                <span class="input-group-text"><i class="fas fa-map-pin"></i></span>
+                <input type="text" th:field="*{address}" class="form-control" placeholder="Address..." required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <label class="form-label-custom">Contact</label>
+                <div class="input-group input-group-custom">
+                    <span class="input-group-text"><i class="fas fa-phone-alt"></i></span>
+                    <input type="tel" th:field="*{phone}" class="form-control" placeholder="09..." required>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <label class="form-label-custom">Availability</label>
+                <div class="input-group input-group-custom">
+                    <span class="input-group-text"><i class="fas fa-clock"></i></span>
+                    <select th:field="*{availability}" class="form-select">
+                        <option value="Active Now">Active Now</option>
+                        <option value="Closed">Closed</option>
+                        <option value="Emergency Only">Emergency Only</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-3">
+            <button type="submit" class="btn btn-primary w-100 btn-submit">
+                <i class="fas fa-check-circle me-2"></i> SAVE RECORD
+            </button>
+            <div class="mt-4">
+                <a th:href="@{/admin/hospitals}" class="discard-text">
+                    <i class="fas fa-times me-1"></i> Cancel & Go Back
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+function previewImage(input) {
+    if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('imgPreview').src = e.target.result;
+        }
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+</script>
+</body>
+</html>

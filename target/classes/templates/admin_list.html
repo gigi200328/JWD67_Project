@@ -1,0 +1,183 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Appointment List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Sidebar Link Styles (Review/Doctor Page နဲ့ တစ်သားတည်းဖြစ်အောင်) */
+        .sidebar-link {
+            transition: all 0.2s;
+            color: #9ca3af !important;
+            text-decoration: none !important;
+        }
+        .sidebar-link:hover {
+            background-color: #1e293b !important;
+            color: white !important;
+        }
+        .active-link {
+            background-color: #2563eb !important;
+            color: white !important;
+            text-decoration: none !important;
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] flex min-h-screen">
+
+    <aside class="w-64 bg-slate-900 min-h-screen text-gray-300 flex flex-col fixed shadow-xl">
+        <div class="p-6 text-white font-bold text-xl flex items-center border-b border-gray-700">
+            <i class="fa fa-user-md mr-3 text-blue-400"></i> Doctor Booking
+        </div>
+        
+        <nav class="flex-1 flex flex-col justify-between">
+            <ul class="space-y-1 px-2 mt-4 list-none p-0">
+                <li>
+                    <a th:href="@{/admin}" class="sidebar-link px-4 py-3 flex items-center rounded-lg">
+                        <i class="fa fa-chart-line mr-3 w-5"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a th:href="@{/admin/appointment}" class="active-link px-4 py-3 flex items-center rounded-lg shadow-lg text-white">
+                        <i class="fa fa-calendar-check mr-3 w-5"></i> Appointments
+                    </a>
+                </li>
+                <li>
+                    <a th:href="@{/doctors/doctor_list}" class="sidebar-link px-4 py-3 flex items-center rounded-lg">
+                        <i class="fa fa-user-md mr-3 w-5"></i> Doctors
+                    </a>
+                </li>
+               <li>
+            <a th:href="@{/admin/hospitals}"
+               class="group flex items-center px-4 py-2.5 text-gray-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all duration-200">
+                <i class="fa fa-hospital mr-3 w-5 text-lg group-hover:text-red-400"></i>
+                <span class="font-medium text-sm">Hospitals</span>
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/admin/patients}"
+               class="group flex items-center px-4 py-2.5 text-gray-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all duration-200">
+                <i class="fa fa-users mr-3 w-5 text-lg group-hover:text-cyan-400"></i> 
+                <span class="font-medium text-sm">Patients</span>
+            </a>
+        </li>
+        <li>
+    <a th:href="@{/admin/sent-notifications}"
+       class="group flex items-center px-4 py-2.5 text-gray-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all duration-200">
+        <i class="fa fa-paper-plane mr-3 w-5 text-lg group-hover:text-blue-400"></i> 
+        <span class="font-medium text-sm">Sent History</span>
+    </a>
+</li>
+                <li>
+                    <a th:href="@{/review/admin/all}" class="sidebar-link px-4 py-3 flex items-center rounded-lg">
+                        <i class="fa fa-comments mr-3 w-5"></i> Reviews
+                    </a>
+                </li>
+                 <li>
+            <a th:href="@{/admin/schedule_list}" 
+               class="group flex items-center px-4 py-2.5 text-gray-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all duration-200">
+                <i class="fa fa-calendar-alt mr-3 w-5 text-lg group-hover:text-purple-400"></i>
+                <span class="font-medium text-sm">Schedules</span>
+            </a>
+        </li>
+            </ul>
+
+            <div class="px-2 pb-6 border-t border-gray-800 pt-4 mb-2">
+                <a th:href="@{/admin}" class="sidebar-link px-4 py-3 flex items-center rounded-lg hover:bg-slate-800 transition">
+                    <i class="fa fa-home mr-3 w-5 text-gray-400"></i>
+                    <span class="font-medium text-gray-300">Back to Dashboard</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="flex-1 flex flex-col ml-64">ျ
+        <header class="h-16 bg-white border-b border-slate-100 flex items-center justify-between px-8 shadow-sm">
+            <h1 class="text-lg font-bold text-slate-800">Appointment Management</h1>
+            <div class="flex items-center gap-4">
+                <span class="text-sm text-slate-500 font-medium">Hello, Admin</span>
+                <div class="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 font-bold">A</div>
+            </div>
+        </header>
+
+        <div class="p-8">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800">All Bookings</h2>
+                    <p class="text-slate-500 text-sm">Review and manage patient records</p>
+                </div>
+                <div class="bg-blue-50 text-blue-700 px-6 py-2 rounded-2xl font-bold border border-blue-100">
+                    Total: <span th:text="${appointmentList != null ? #lists.size(appointmentList) : 0}">0</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                   <thead>
+    <tr class="bg-slate-50/50 border-b border-slate-100">
+        <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-center">ID</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Patient Details</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Doctor</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Schedule</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-center">Status</th>
+        <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-right">Actions</th>
+    </tr>
+</thead>
+
+<tbody class="divide-y divide-slate-50">
+    <tr th:each="app : ${appointmentList}" class="hover:bg-slate-50/50 transition-colors">
+        <td class="px-6 py-5 text-center font-mono text-slate-400 text-sm" th:text="${'#' + app.appointmentId}">#1</td>
+        
+        <td class="px-6 py-5">
+            <div class="flex flex-col">
+                <span class="font-bold text-slate-700" th:text="${app.userName}">Patient Name</span>
+                <span class="text-xs text-slate-400" th:text="${app.phone}">09xxxxxxxxx</span>
+            </div>
+        </td>
+
+        <td class="px-6 py-5">
+            <div class="flex items-center">
+                <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center mr-3 text-xs font-bold">DR</div>
+                <span class="font-medium text-slate-600" th:text="${'Dr. ' + app.doctorName}">Doctor Name</span>
+            </div>
+        </td>
+
+        <td class="px-6 py-5">
+            <div class="flex flex-col">
+                <span class="font-semibold text-slate-700" th:text="${app.appointmentDate}">2026-03-20</span>
+                <span class="text-xs text-blue-500 font-bold uppercase" th:text="${#temporals.format(app.startTime, 'hh:mm a')}">09:00 AM</span>
+            </div>
+        </td>
+
+        <td class="px-6 py-5 text-center">
+            <span th:text="${app.status}"
+                  th:classappend="${app.status == 'PENDING' ? 'bg-orange-100 text-orange-600' : 
+                                   (app.status == 'CONFIRM' ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600')}"
+                  class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest"></span>
+        </td>
+
+        <td class="px-6 py-5 text-right">
+            <div class="flex justify-end gap-2">
+                <form th:if="${app.status == 'PENDING'}" th:action="@{/admin/appointment/approve/{id}(id=${app.appointmentId})}" method="post">
+                    <button type="submit" class="p-2 text-emerald-500 hover:bg-emerald-50 rounded-lg transition" title="Approve">
+                        <i class="fa fa-check-circle"></i>
+                    </button>
+                </form>
+                
+                <form th:action="@{/admin/delete_appointment/{id}(id=${app.appointmentId})}" 
+                      method="post" onsubmit="return confirm('Delete this record permanently?')">
+                    <button type="submit" class="p-2 text-slate-300 hover:text-red-500 transition" title="Delete">
+                        <i class="fa fa-trash-alt"></i>
+                    </button>
+                </form>
+            </div>
+        </td>
+    </tr>
+</tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html> -->

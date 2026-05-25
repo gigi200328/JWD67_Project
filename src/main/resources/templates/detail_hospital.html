@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Profile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { 
+            background: #f0f2f5; 
+            font-family: 'Inter', sans-serif;
+        }
+        .header-bg {
+            background: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+            height: 200px; width: 100%; position: absolute; top: 0; z-index: -1;
+        }
+        .profile-card {
+            margin-top: 100px;
+            border-radius: 30px;
+            border: none;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            background: white;
+        }
+        .img-container {
+            width: 100%; height: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #f8f9fa;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .hospital-img { width: 100%; height: 100%; object-fit: cover; }
+        .info-box {
+            background: #f8faff;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #eef2ff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-bg"></div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="d-flex justify-content-between align-items-center mb-4 pt-4">
+                <a th:href="@{/admin/hospitals}" class="btn btn-white btn-sm shadow-sm rounded-pill px-4" style="background: white;">
+                    <i class="fas fa-arrow-left me-2 text-primary"></i> Back
+                </a>
+            </div>
+
+            <div class="card profile-card p-4 p-md-5">
+                <div class="row g-5">
+                    <div class="col-md-5">
+                        <div class="img-container shadow-sm">
+                           <img th:if="${hospital.imageName}" 
+     th:src="@{'/doctor-photos/' + ${hospital.imageName}}" 
+     class="hospital-img">
+                            <i th:unless="${hospital.imageName}" class="fas fa-hospital fa-6x text-light"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <span class="badge bg-primary-subtle text-primary mb-2 px-3">Hospital Profile</span>
+                        <h1 class="display-6 fw-bold text-dark mb-4" th:text="${hospital.hospitalName}">Hospital Name</h1>
+                        
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="info-box">
+                                    <small class="text-muted text-uppercase fw-bold">Current Status</small>
+                                    <div class="h5 mt-1 fw-bold text-success" th:text="${hospital.availability}">Active</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="info-box">
+                                    <small class="text-muted text-uppercase fw-bold">Internal Reference</small>
+                                    <div class="h5 mt-1 fw-bold" th:text="'#00' + ${hospital.hospitalId}">ID</div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="info-box d-flex align-items-center">
+                                    <div class="rounded-circle bg-danger-subtle p-3 me-3 text-danger">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted d-block">Location Address</small>
+                                        <span class="fw-bold" th:text="${hospital.address}">Yangon, Myanmar</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12" th:if="${hospital.website != null and hospital.website != ''}">
+                  <div class="info-box d-flex align-items-center" style="background: #f0f7ff; border-radius: 15px; padding: 15px;">
+                      <div class="rounded-circle bg-primary-subtle p-3 me-3 text-primary">
+                          <i class="fas fa-globe"></i>
+                      </div>
+                      <div>
+                          <small class="text-muted d-block">Official Website</small>
+                          <a th:href="${hospital.website}" target="_blank" 
+                             class="fw-bold text-primary text-decoration-none" 
+                             th:text="${hospital.website}">
+                             Visit Website
+                          </a>
+                      </div>
+                  </div>
+              </div>
+                            
+                            <div class="col-12">
+                                <div class="info-box d-flex align-items-center">
+                                    <div class="rounded-circle bg-primary-subtle p-3 me-3 text-primary">
+                                        <i class="fas fa-phone-alt"></i>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted d-block">Emergency Contact</small>
+                                        <span class="fw-bold h5 mb-0" th:text="${hospital.phone}">091234567</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 d-flex gap-3">
+                           <a th:href="@{/admin/hospitals/edit/{id}(id=${hospital.hospitalId})}" class="btn btn-primary rounded-pill px-5 py-2 shadow">
+    <i class="fas fa-edit me-2"></i> Update Record
+</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

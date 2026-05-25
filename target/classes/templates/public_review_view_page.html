@@ -1,0 +1,105 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Feedbacks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans">
+
+     <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-slate-800 italic">Care<span class="text-blue-600">Feedback</span></h1>
+            <a th:href="@{/review/add}" class="bg-blue-600 text-white px-5 py-2 rounded-full font-medium hover:bg-blue-700 transition">
+                Write a Review
+            </a>
+        </div>
+    </header> 
+    
+    
+   <header class="bg-[#1e1b32] text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        
+        <div class="text-xl font-bold tracking-tight">
+            <span class="text-white">MY</span> 
+            <span class="text-indigo-400">WEBSITE</span>
+        </div>
+
+        <nav>
+            <ul class="flex items-center space-x-8 text-sm font-medium">
+                <li>
+                    <a th:href="@{/home}" class="hover:text-indigo-300 transition-colors">Home</a>
+                </li>
+                <li>
+                    <a th:href="@{/about}" class="hover:text-indigo-300 transition-colors">About</a>
+                </li>
+                <li>
+                    <a th:href="@{/register}" class="hover:text-indigo-300 transition-colors">Register</a>
+                </li>
+                <li>
+                    <a th:href="@{/portal/home}" class="hover:text-indigo-300 transition-colors">Doctor</a>
+                </li>
+                <li>
+                    <a th:href="@{/login}" class="hover:text-indigo-300 transition-colors">Login</a>
+                </li>
+                <li>
+                    <a th:href="@{/review/list}" class="text-indigo-400 font-bold border-b-2 border-indigo-400 pb-1">
+                        Patient Reviews
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        
+    </div>
+</header>
+
+    <main class="max-w-6xl mx-auto px-6 py-10">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-slate-900">What Patients Say</h2>
+            <p class="text-slate-500 mt-2 text-lg">Real experiences from our community</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div th:each="r : ${reviews}" class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100 hover:shadow-md transition-shadow relative overflow-hidden">
+                
+                <div class="mb-4">
+                    <span th:if="${r.doctorName != null}" class="bg-blue-50 text-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        <i class="fa fa-user-md mr-1"></i> Dr. <span th:text="${r.doctorName}"></span>
+                    </span>
+                    <span th:if="${r.hospitalName != null}" class="bg-green-50 text-green-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                        <i class="fa fa-hospital mr-1"></i> <span th:text="${r.hospitalName}"></span>
+                    </span>
+                </div>
+
+                <div class="flex text-yellow-400 mb-3">
+                    <th:block th:each="i : ${#numbers.sequence(1, 5)}">
+                        <i th:class="${i <= r.rating} ? 'fas fa-star text-sm' : 'far fa-star text-sm text-gray-200'"></i>
+                    </th:block>
+                </div>
+
+                <p class="text-slate-700 leading-relaxed mb-6 italic">
+                    "<span th:text="${r.comment}"></span>"
+                </p>
+
+                <div class="flex items-center mt-auto border-t border-slate-50 pt-4">
+                    <div class="w-10 h-10 bg-slate-200 rounded-full flex items-center justify-center text-slate-500 font-bold mr-3">
+                        <span th:text="${#strings.substring(r.patientId, 0, 1)}">P</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-slate-800" th:text="${'Patient ID: PT-' + r.patientId}"></p>
+                        <p class="text-[11px] text-slate-400" th:text="${#temporals.format(r.createAt, 'dd MMM yyyy')}"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div th:if="${#lists.isEmpty(reviews)}" class="col-span-full text-center py-20 bg-white rounded-3xl border-2 border-dashed border-slate-100">
+                <i class="far fa-comments text-5xl text-slate-200 mb-4 block"></i>
+                <p class="text-slate-400">No reviews yet. Be the first to share your experience!</p>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html> -->

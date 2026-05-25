@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Send Notification - Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 font-sans min-h-screen flex items-center justify-center p-6">
+
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-xl shadow-slate-200/60 overflow-hidden border border-slate-100">
+        <div class="bg-slate-900 p-6 text-white">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/30">
+                    <i class="fa fa-paper-plane text-sm"></i>
+                </div>
+                <div>
+                    <h2 class="text-lg font-bold tracking-tight">Send Notification</h2>
+                    <p class="text-slate-400 text-[11px] uppercase tracking-wider font-semibold">Patient Communication</p>
+                </div>
+            </div>
+        </div>
+
+       <form th:action="@{/admin/save-notification}" method="post" class="p-6">
+            
+            <div class="space-y-4">
+                <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">To Patient</label>
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mr-3 font-bold text-xs" 
+                             th:text="${name != null ? #strings.substring(name,0,1) : 'P'}">P</div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-700" th:text="${name}">Patient Name</p>
+                            <p class="text-xs text-slate-500" th:text="${email}">patient@email.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <input type="hidden" name="email" th:value="${email}">
+                <input type="hidden" name="name" th:value="${name}">
+
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Notification Title</label>
+                    <input type="text" name="title" required
+                        class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none text-sm text-slate-600"
+                        placeholder="e.g. Appointment Update">
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Message Content</label>
+                    <textarea name="message" rows="5" required
+                        class="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none text-sm text-slate-600 resize-none"
+                        placeholder="Write your message here..."></textarea>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3 pt-6">
+                <a th:href="@{/admin/patients}" 
+                   class="flex-1 text-center py-3.5 rounded-2xl text-sm font-bold text-slate-400 hover:bg-slate-50 transition-all">
+                    Cancel
+                </a>
+                <button type="submit" 
+                    class="flex-[2] bg-blue-600 text-white py-3.5 rounded-2xl text-sm font-bold shadow-lg shadow-blue-200 hover:bg-blue-700 active:scale-95 transition-all">
+                    Send Notification
+                </button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

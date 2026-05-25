@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">   
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Entry - Hospital Management</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; }
+        .glass-card { background: #ffffff; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); max-width: 500px; width: 100%; padding: 40px; }
+        
+        /* Preview Section */
+        .image-preview-wrapper { display: flex; flex-direction: column; align-items: center; margin-bottom: 25px; width: 100%; }
+        .preview-box { width: 120px; height: 120px; border-radius: 20px; overflow: hidden; background: #f1f5f9; border: 2px solid #e2e8f0; margin-bottom: 15px; }
+        
+        .form-label-custom { font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 8px; display: block; }
+        
+        /* Input Group */
+        .input-group-custom { background: #f1f5f9; border-radius: 12px; border: 1px solid transparent; display: flex; align-items: center; margin-bottom: 20px; overflow: hidden; }
+        .input-group-custom:focus-within { background: #fff; border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
+        .input-group-text { background: transparent; border: none; color: #94a3b8; padding-left: 15px; }
+        .form-control, .form-select { background: transparent; border: none; padding: 12px; font-weight: 500; outline: none !important; box-shadow: none !important; width: 100%; }
+
+        /* File Input Styling - ပြင်ဆင်ထားသောအပိုင်း */
+        .file-upload-container { width: 100%; text-align: center; margin-bottom: 20px; }
+        .custom-file-input {
+            width: 100%;
+            background: #f8fafc;
+            border: 2px dashed #e2e8f0;
+            border-radius: 12px;
+            padding: 10px;
+            cursor: pointer;
+            color: #64748b;
+        }
+        .custom-file-input:hover { border-color: #3b82f6; }
+        
+        .btn-save { background: #2563eb; color: white; border: none; border-radius: 15px; padding: 15px; width: 100%; font-weight: 700; margin-top: 10px; transition: 0.3s; }
+        .btn-save:hover { background: #1d4ed8; box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3); }
+        .cancel-text { display: block; text-align: center; margin-top: 15px; color: #94a3b8; text-decoration: none; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+<div class="glass-card">
+    <form th:action="@{/admin/hospitals/save}" th:object="${hospital}" method="post" enctype="multipart/form-data">
+        
+        <input type="hidden" th:field="*{hospitalId}">
+
+        <div class="image-preview-wrapper">
+            <div class="preview-box">
+               <img id="hospitalImgPreview" 
+     th:src="${hospital.imageName != null ? '/doctor-photos/' + hospital.imageName : 'https://cdn-icons-png.flaticon.com/512/3063/3063205.png'}" 
+     style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="file-upload-container">
+                <label class="form-label-custom">Upload Hospital Photo</label>
+                <input type="file" name="file" id="hospitalFileInput" accept="image/*" class="custom-file-input" onchange="displayImage(this)">
+            </div>
+        </div>
+
+        <label class="form-label-custom">Hospital Name</label>
+        <div class="input-group-custom">
+            <span class="input-group-text"><i class="fas fa-hospital-alt"></i></span>
+            <input type="text" th:field="*{hospitalName}" class="form-control" placeholder="Enter name..." required>
+        </div>
+
+        <label class="form-label-custom">Official Website</label>
+        <div class="input-group-custom">
+            <span class="input-group-text"><i class="fas fa-link"></i></span>
+            <input type="url" th:field="*{website}" class="form-control" placeholder="https://www.hospital.com">
+        </div>
+
+        <label class="form-label-custom">Location</label>
+        <div class="input-group-custom">
+            <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
+            <input type="text" th:field="*{address}" class="form-control" placeholder="Address...">
+        </div>
+
+        <div class="row g-3">
+            <div class="col-6">
+                <label class="form-label-custom">Contact</label>
+                <div class="input-group-custom">
+                    <span class="input-group-text"><i class="fas fa-phone-alt"></i></span>
+                    <input type="tel" th:field="*{phone}" class="form-control" placeholder="09..." required>
+                </div>
+            </div>
+            <div class="col-6">
+                <label class="form-label-custom">Availability</label>
+                <div class="input-group-custom">
+                    <span class="input-group-text"><i class="fas fa-clock"></i></span>
+                    <select th:field="*{availability}" class="form-select">
+                        <option value="Active Now">Active Now</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-save shadow-sm">
+            <i class="fas fa-check-circle me-1"></i> SAVE RECORD
+        </button>
+        
+        <a th:href="@{/admin/hospitals}" class="cancel-text">✕ Cancel & Go Back</a>
+    </form>
+</div>
+
+<script>
+
+function displayImage(input) {
+    if (input.files && input.files[0]) {
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('hospitalImgPreview').src = e.target.result;
+        }
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+</script>
+
+</body>
+</html>

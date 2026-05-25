@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recycle Bin - Hospital Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 min-h-screen py-10">
+
+    <div class="max-w-5xl mx-auto px-4">
+        
+        <div class="mb-8 flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-800">Recycle Bin</h1>
+                <p class="text-slate-500 mt-1">Restore your deleted hospital records from here.</p>
+            </div>
+            <a th:href="@{/admin/hospitals}" class="flex items-center px-6 py-2.5 bg-slate-800 text-white rounded-xl font-bold hover:bg-slate-900 transition-all shadow-lg active:scale-95">
+                <i class="fa fa-arrow-left mr-2"></i> Back
+            </a>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+            <div class="p-6 bg-[#0f172a] text-white flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mr-4">
+                        <i class="fa fa-trash-restore text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg">Archived Records</h3>
+                        <span class="text-xs bg-white/20 px-2 py-1 rounded" th:text="${#lists.size(deletedHospitals)} + ' Records Found'"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-50 border-b border-slate-100 text-slate-400 text-[11px] uppercase font-bold tracking-widest">
+                        <tr>
+                            <th class="px-8 py-4">Hospital Info</th>
+                            <th class="px-8 py-4">Location</th>
+                            <th class="px-8 py-4">Contact</th>
+                            <th class="px-8 py-4 text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm divide-y divide-slate-50">
+                        <tr th:each="h : ${deletedHospitals}" th:if="${h != null}" class="hover:bg-indigo-50/50 transition-colors">
+                            <td class="px-8 py-5">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fa fa-hospital"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-slate-800" th:text="${h.hospitalName}">Hospital Name</div>
+                                        <span class="text-[10px] text-red-500 font-bold uppercase tracking-wide">Archived</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="px-8 py-5 text-slate-600 font-medium">
+                                <i class="fa fa-map-marker-alt mr-2 text-slate-300"></i> <span th:text="${h.address}">Address</span>
+                            </td>
+                            <td class="px-8 py-5 text-slate-600 font-medium">
+                                <i class="fa fa-phone mr-2 text-slate-300"></i> <span th:text="${h.phone}">Phone</span>
+                            </td>
+                            <td class="px-8 py-5 text-center">
+                                <a th:if="${h.hospitalId != null}" 
+                                   th:href="@{/admin/hospitals/restore/{id}(id=${h.hospitalId})}" 
+                                   class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-lg text-xs font-bold hover:bg-indigo-700 transition-all shadow-md active:scale-95">
+                                   <i class="fa fa-redo mr-2"></i> Restore
+                                </a>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(deletedHospitals)}">
+                            <td colspan="4" class="py-16 text-center text-slate-400">
+                                <i class="fa fa-folder-open text-4xl mb-3"></i>
+                                <p class="font-bold">No archived records found.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
